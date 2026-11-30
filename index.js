@@ -386,8 +386,13 @@ export default [
   {
     files: ['**/*.json', '**/*.json5', '**/*.jsonc'],
     plugins: { json: jsonPlugin, unicorn: unicornPlugin },
-    rules: { ...jsonPlugin.configs.recommended.rules, ...unicornPlugin.configs['recommended-json'].rules },
+    rules: {
+      ...jsonPlugin.configs.recommended.rules,
+      ...unicornPlugin.configs['recommended-json'].rules,
+      'json/sort-keys': ['error', 'asc', { caseSensitive: false, natural: true }],
+    },
   },
+  { files: ['**/angular.json', '**/package.json', '**/tsconfig*.json'], rules: { 'json/sort-keys': 'off' } }, // their key order belongs to a tool or a convention
   { files: ['**/*.json'], language: 'json/json' },
   { files: ['**/*.json5'], language: 'json/json5' },
   { files: ['**/*.jsonc', '**/.vscode/*.json', '**/tsconfig*.json'], language: 'json/jsonc' }, // these tolerate comments, and this block wins over the `.json` one

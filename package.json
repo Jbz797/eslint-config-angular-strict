@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-angular-strict",
-  "version": "22.8.8",
+  "version": "22.8.9",
   "description": "Modern ESLint configuration with strict rules for Angular development.",
   "keywords": [
     "angular",
