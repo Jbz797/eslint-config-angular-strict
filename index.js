@@ -87,6 +87,7 @@ export default [
       'import-x/no-cycle': ['error', { maxDepth: 2 }],
       'import-x/no-deprecated': 'error',
       'import-x/no-import-module-exports': 'off',
+      'import-x/no-unused-modules': ['error', { unusedExports: true }],
       'import-x/order': 'off',
       'import-x/prefer-default-export': 'off',
 
@@ -339,6 +340,8 @@ export default [
       'unicorn/try-complexity': ['error', { max: 5 }],
     },
   },
+  // The CLI swaps environment files in at build time: no import names them. Not `ignoreExports`, which throws when its pattern matches no file
+  { files: ['**/environments/*.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
 
   // JavaScript files configuration
   {
