@@ -43,7 +43,16 @@ export default [
   },
 
   ...configs.base.all,
-  { ...perfectionistPlugin.configs['recommended-natural'], ignores: dataFiles },
+  {
+    ...perfectionistPlugin.configs['recommended-natural'],
+    ignores: dataFiles,
+    rules: {
+      ...perfectionistPlugin.configs['recommended-natural'].rules,
+      // No blank line between the names of one import or export: it would split nothing, the sort runs across it
+      'perfectionist/sort-named-exports': ['error', { newlinesInside: 0, order: 'asc', type: 'natural' }],
+      'perfectionist/sort-named-imports': ['error', { newlinesInside: 0, order: 'asc', type: 'natural' }],
+    },
+  },
   rules.base.importsStrict,
   rules.typescript.typescriptEslintStrict,
   { ...unicornPlugin.configs.all, ignores: ['**/*.html', ...dataFiles] }, // Unicorn is not built for Angular templates: nothing to report, and several rules crash
@@ -177,6 +186,7 @@ export default [
       'perfectionist/sort-arrays': [
         'error',
         {
+          newlinesInside: 0, // no blank line between the entries of `imports`, `providers` or `hostDirectives`
           useConfigurationIf: {
             matchesAstSelector: 'Property[key.name=/^(hostDirectives|imports|providers)$/] > ArrayExpression',
           },
