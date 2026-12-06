@@ -39,7 +39,7 @@
     "@angular-eslint/eslint-plugin": "22.8.0",
     "@angular-eslint/eslint-plugin-template": "22.8.0",
     "@angular-eslint/template-parser": "22.8.0",
-    "@eslint/json": "2.1.1",
+    "@eslint/json": "2.1.2",
     "@eslint/markdown": "9.0.0",
     "@stylistic/eslint-plugin": "5.10.0",
     "@typescript-eslint/eslint-plugin": "8.74.0",
