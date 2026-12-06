@@ -47,9 +47,27 @@ const decoratorFileRestrictions = {
   Pipe: { message: '@Pipe classes must live in pipes/*.pipe.ts', selector: 'Decorator[expression.callee.name="Pipe"]' },
 };
 
-// Undecorated classes must live in helpers/*.helpers.ts
+// Class suffix enforcement for files (used in functions override since undecorated)
+const functionClassSuffixRestriction = {
+  message: 'Classes in *.function.ts must end with "Function"',
+  selector: 'ClassDeclaration[id.name!=/Function$/]',
+};
+
+// Everything in *.function.ts belongs to the class, the entry point of one Cloud Function: no module-level constants, functions or state
+const functionFileRestrictions = [
+  {
+    message: 'Only imports and the class allowed in *.function.ts — use static properties for constants and static methods for logic',
+    selector: 'Program > :not(ImportDeclaration, ClassDeclaration, ExportNamedDeclaration:has(> ClassDeclaration))',
+  },
+  {
+    message: 'Use a static method or an arrow property in *.function.ts, not a function expression',
+    selector: 'PropertyDefinition > FunctionExpression',
+  },
+];
+
+// Undecorated classes must live in helpers/*.helpers.ts or functions/*.function.ts
 const helperFileRestriction = {
-  message: 'Undecorated classes must live in helpers/*.helpers.ts',
+  message: 'Undecorated classes must live in helpers/*.helpers.ts or functions/*.function.ts',
   selector: 'ClassDeclaration:not(:has(Decorator))',
 };
 
@@ -174,6 +192,23 @@ export const noRestrictedSyntaxOverrides = [
         'error',
         helpersClassSuffixRestriction,
         ...helpersFileRestrictions,
+        decoratorFileRestrictions.Component,
+        decoratorFileRestrictions.Directive,
+        decoratorFileRestrictions.Injectable,
+        decoratorFileRestrictions.Pipe,
+        ...decoratorClassSuffixRestrictions,
+      ],
+    },
+  },
+
+  // functions/*.function.ts: one Cloud Function entry point per file, an undecorated class ending with "Function", nothing else at module level
+  {
+    files: ['**/functions/*.function.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        functionClassSuffixRestriction,
+        ...functionFileRestrictions,
         decoratorFileRestrictions.Component,
         decoratorFileRestrictions.Directive,
         decoratorFileRestrictions.Injectable,
