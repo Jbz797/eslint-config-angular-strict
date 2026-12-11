@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-angular-strict",
-  "version": "22.8.13",
+  "version": "22.8.14",
   "description": "Modern ESLint configuration with strict rules for Angular development.",
   "keywords": [
     "angular",
@@ -47,7 +47,7 @@
     "eslint": "10.16.0",
     "eslint-config-airbnb-extended": "3.3.0",
     "eslint-config-flat-gitignore": "2.4.0",
-    "eslint-plugin-import-x": "4.19.0",
+    "eslint-plugin-import-x": "4.19.1",
     "eslint-plugin-perfectionist": "5.14.0",
     "eslint-plugin-toml": "1.5.1",
     "eslint-plugin-unicorn": "80.0.0",
