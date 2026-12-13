@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import angularEslintPlugin from '@angular-eslint/eslint-plugin';
 import angularTemplatePlugin from '@angular-eslint/eslint-plugin-template';
 import stylistic from '@stylistic/eslint-plugin';
@@ -5,7 +7,6 @@ import tsEslintPlugin from '@typescript-eslint/eslint-plugin';
 import importXPlugin from 'eslint-plugin-import-x';
 import perfectionistPlugin from 'eslint-plugin-perfectionist';
 import unicornPlugin from 'eslint-plugin-unicorn';
-import { readFileSync } from 'node:fs';
 
 // ESLint ignores unknown rule names: a rule renamed upstream voids our 'off' and returns enabled by `all`. Deprecation warns first, a missing name is too late
 const PLUGINS = {

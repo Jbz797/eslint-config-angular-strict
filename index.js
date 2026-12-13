@@ -57,21 +57,10 @@ export default [
   rules.typescript.typescriptEslintStrict,
   { ...unicornPlugin.configs.all, ignores: ['**/*.html', ...dataFiles] }, // Unicorn is not built for Angular templates: nothing to report, and several rules crash
 
-  // TypeScript files configuration
+  // TypeScript and JavaScript files: everything that needs neither types nor Angular
   {
-    files: ['**/*.ts'],
-    languageOptions: { parser: tsEslintParser },
-    plugins: { '@angular-eslint': angularEslintPlugin },
+    files: ['**/*.cjs', '**/*.js', '**/*.mjs', '**/*.ts'],
     rules: {
-      // Angular ESLint rules (all preset + overrides)
-      ...enableAllRules(angularEslintPlugin, '@angular-eslint'),
-      '@angular-eslint/component-class-suffix': ['error', { suffixes: ['App', 'Component', 'Drawer', 'Modal', 'Page'] }],
-      '@angular-eslint/component-selector': 'off',
-      '@angular-eslint/no-input-prefix': ['error', { prefixes: ['can', 'has', 'is', 'should'] }], // HTML-like inputs: `[disabled]`, not `[isDisabled]`
-      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
-      '@angular-eslint/prefer-standalone': ['error', { allowExplicitStandalone: false }], // standalone is the default, an explicit `true` is noise
-      '@angular-eslint/use-component-selector': 'off',
-
       // ESLint rules
       'class-methods-use-this': 'off',
       complexity: ['error', { max: 25 }],
@@ -84,7 +73,6 @@ export default [
       'no-loop-func': 'error',
       'no-param-reassign': ['error', { props: false }],
       'no-plusplus': 'off',
-      'no-restricted-syntax': noRestrictedSyntaxRule,
       'no-return-assign': 'off',
       'no-underscore-dangle': ['error', { allowAfterThis: true }],
       'no-unmodified-loop-condition': ['error', { checkConditionalExpressions: true }],
@@ -92,12 +80,9 @@ export default [
 
       // Import rules
       'import-x/no-anonymous-default-export': 'error',
-      'import-x/no-commonjs': 'error',
       'import-x/no-cycle': ['error', { maxDepth: 2 }],
       'import-x/no-deprecated': 'error',
-      'import-x/no-import-module-exports': 'off',
-      'import-x/no-unused-modules': ['error', { unusedExports: true }],
-      'import-x/order': 'off',
+      'import-x/order': 'off', // perfectionist orders the imports: no layout satisfies both
       'import-x/prefer-default-export': 'off',
 
       // Stylistic rules
@@ -114,7 +99,7 @@ export default [
         // `SpreadElement`: unicorn/require-spread-parentheses wants `...(a && b)`, the two fixers would fight otherwise
         { ignoredNodes: ['ConditionalExpression', 'SpreadElement'], nestedBinaryExpressions: false, returnAssign: false },
       ],
-      '@stylistic/object-curly-newline': ['error', { consistent: true, multiline: true }],
+      '@stylistic/object-curly-newline': ['error', { consistent: true, multiline: true }], // what fits a line stays on it
       '@stylistic/padded-blocks': ['error', { blocks: 'never', classes: 'always', switches: 'never' }],
       '@stylistic/padding-line-between-statements': [
         'error',
@@ -123,64 +108,6 @@ export default [
         { blankLine: 'never', next: 'case', prev: '*' },
         { blankLine: 'never', next: 'default', prev: '*' },
       ],
-
-      // TypeScript ESLint rules
-      '@typescript-eslint/consistent-type-assertions': [
-        'error',
-        { arrayLiteralTypeAssertions: 'never', assertionStyle: 'as', objectLiteralTypeAssertions: 'never' },
-      ],
-      '@typescript-eslint/consistent-type-exports': 'off',
-      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'no-type-imports' }],
-      '@typescript-eslint/explicit-member-accessibility': [
-        'error',
-        {
-          accessibility: 'explicit',
-          ignoredMethodNames: [
-            'ngAfterContentChecked',
-            'ngAfterContentInit',
-            'ngAfterViewChecked',
-            'ngAfterViewInit',
-            'ngDoCheck',
-            'ngOnChanges',
-            'ngOnDestroy',
-            'ngOnInit',
-          ],
-          overrides: { accessors: 'explicit', constructors: 'no-public', methods: 'explicit', parameterProperties: 'explicit', properties: 'explicit' },
-        },
-      ],
-      '@typescript-eslint/naming-convention': [
-        'error',
-        { format: ['camelCase'], selector: 'function' },
-        { format: ['camelCase', 'PascalCase'], selector: 'import' },
-        { format: ['camelCase'], leadingUnderscore: 'forbid', modifiers: ['protected'], selector: 'memberLike' },
-        { format: ['camelCase'], leadingUnderscore: 'forbid', modifiers: ['public'], selector: 'memberLike' },
-        { format: ['camelCase'], leadingUnderscore: 'require', modifiers: ['private'], selector: 'memberLike' },
-        { format: null, selector: 'objectLiteralProperty' },
-        { format: ['camelCase'], selector: 'parameter', trailingUnderscore: 'allowSingleOrDouble' },
-        { format: ['PascalCase'], selector: 'typeLike' },
-        { format: ['camelCase', 'snake_case'], selector: 'typeProperty' },
-        { format: null, modifiers: ['requiresQuotes'], selector: 'typeProperty' },
-        { format: ['UPPER_CASE'], modifiers: ['const', 'exported'], selector: 'variable' },
-        { filter: { match: true, regex: '[Tt]oken' }, format: ['PascalCase'], selector: 'variable' },
-        { format: ['camelCase'], selector: 'variable' },
-      ],
-      '@typescript-eslint/no-base-to-string': 'error',
-      '@typescript-eslint/no-deprecated': 'error',
-      '@typescript-eslint/no-dynamic-delete': 'error',
-      '@typescript-eslint/no-extraneous-class': ['error', { allowEmpty: true, allowStaticOnly: true }],
-      '@typescript-eslint/no-floating-promises': 'error',
-      '@typescript-eslint/no-generated-empty-object-type': 'error',
-      '@typescript-eslint/no-loop-func': 'off',
-      '@typescript-eslint/no-non-null-assertion': 'off',
-      '@typescript-eslint/no-unnecessary-condition': 'error',
-      '@typescript-eslint/no-unnecessary-type-conversion': 'error',
-      '@typescript-eslint/no-unnecessary-type-parameters': 'error',
-      '@typescript-eslint/no-unsafe-enum-assignment': 'error',
-      '@typescript-eslint/no-useless-default-assignment': 'error',
-      '@typescript-eslint/prefer-readonly': 'error',
-      '@typescript-eslint/promise-function-async': ['error', { checkArrowFunctions: false }],
-      '@typescript-eslint/switch-exhaustiveness-check': ['error', { considerDefaultExhaustiveForUnions: true }], // only `// no default` switches need every case
-      '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }],
 
       // Perfectionist rules
       'perfectionist/sort-arrays': [
@@ -311,7 +238,6 @@ export default [
           ],
         },
       ],
-      'perfectionist/sort-intersection-types': ['error', { groups: ['unknown', 'nullish'] }],
       'perfectionist/sort-objects': [
         'error',
         {
@@ -320,11 +246,10 @@ export default [
         },
         {},
       ],
-      'perfectionist/sort-union-types': ['error', { groups: ['unknown', 'nullish'] }],
 
       // Unicorn rules
       'unicorn/consistent-arrow-return-style': 'off', // conflicts with airbnb's `arrow-body-style: as-needed`, the two fixers fight
-      'unicorn/consistent-class-member-order': 'off',
+      'unicorn/consistent-class-member-order': 'off', // perfectionist/sort-classes orders the members
       'unicorn/consistent-function-scoping': ['error', { checkArrowFunctions: false }],
       'unicorn/name-replacements': ['error', { allowList: { Prop: true } }], // a scene prop, not a property
       'unicorn/new-for-builtins': 'off',
@@ -342,13 +267,102 @@ export default [
       'unicorn/prefer-early-return': ['error', { maximumStatements: 2 }], // same threshold as prefer-continue, so loops and functions follow one rule
       'unicorn/prefer-includes-over-repeated-comparisons': ['error', { minimumComparisons: 6 }],
       'unicorn/prefer-number-coercion': 'off', // `Number()` reads a CSS length like `30.8px` as NaN, and Typed OM gives the declared ratio, not the used pixels
-      'unicorn/prefer-regexp-exec': 'off', // @typescript-eslint/prefer-regexp-exec covers it with types, string patterns included; JavaScript keeps unicorn's
       'unicorn/prefer-split-limit': 'off',
       'unicorn/prefer-temporal': 'off',
       'unicorn/prefer-ternary': ['error', 'only-single-line'], // a guard followed by a multi-line return reads better as if/return
       'unicorn/prefer-top-level-await': 'off',
       'unicorn/switch-case-braces': ['error', 'avoid'],
       'unicorn/try-complexity': ['error', { max: 5 }],
+    },
+  },
+
+  // TypeScript files configuration
+  {
+    files: ['**/*.ts'],
+    languageOptions: { parser: tsEslintParser },
+    plugins: { '@angular-eslint': angularEslintPlugin },
+    rules: {
+      // Angular ESLint rules (all preset + overrides)
+      ...enableAllRules(angularEslintPlugin, '@angular-eslint'),
+      '@angular-eslint/component-class-suffix': ['error', { suffixes: ['App', 'Component', 'Drawer', 'Modal', 'Page'] }],
+      '@angular-eslint/component-selector': 'off',
+      '@angular-eslint/no-input-prefix': ['error', { prefixes: ['can', 'has', 'is', 'should'] }], // HTML-like inputs: `[disabled]`, not `[isDisabled]`
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
+      '@angular-eslint/prefer-standalone': ['error', { allowExplicitStandalone: false }], // standalone is the default, an explicit `true` is noise
+      '@angular-eslint/use-component-selector': 'off',
+
+      // ESLint rules
+      'no-restricted-syntax': noRestrictedSyntaxRule,
+
+      // Import rules
+      'import-x/no-commonjs': 'error',
+      'import-x/no-import-module-exports': 'off',
+      'import-x/no-unused-modules': ['error', { unusedExports: true }],
+
+      // TypeScript ESLint rules
+      '@typescript-eslint/consistent-type-assertions': [
+        'error',
+        { arrayLiteralTypeAssertions: 'never', assertionStyle: 'as', objectLiteralTypeAssertions: 'never' },
+      ],
+      '@typescript-eslint/consistent-type-exports': 'off',
+      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'no-type-imports' }],
+      '@typescript-eslint/explicit-member-accessibility': [
+        'error',
+        {
+          accessibility: 'explicit',
+          ignoredMethodNames: [
+            'ngAfterContentChecked',
+            'ngAfterContentInit',
+            'ngAfterViewChecked',
+            'ngAfterViewInit',
+            'ngDoCheck',
+            'ngOnChanges',
+            'ngOnDestroy',
+            'ngOnInit',
+          ],
+          overrides: { accessors: 'explicit', constructors: 'no-public', methods: 'explicit', parameterProperties: 'explicit', properties: 'explicit' },
+        },
+      ],
+      '@typescript-eslint/naming-convention': [
+        'error',
+        { format: ['camelCase'], selector: 'function' },
+        { format: ['camelCase', 'PascalCase'], selector: 'import' },
+        { format: ['camelCase'], leadingUnderscore: 'forbid', modifiers: ['protected'], selector: 'memberLike' },
+        { format: ['camelCase'], leadingUnderscore: 'forbid', modifiers: ['public'], selector: 'memberLike' },
+        { format: ['camelCase'], leadingUnderscore: 'require', modifiers: ['private'], selector: 'memberLike' },
+        { format: null, selector: 'objectLiteralProperty' },
+        { format: ['camelCase'], selector: 'parameter', trailingUnderscore: 'allowSingleOrDouble' },
+        { format: ['PascalCase'], selector: 'typeLike' },
+        { format: ['camelCase', 'snake_case'], selector: 'typeProperty' },
+        { format: null, modifiers: ['requiresQuotes'], selector: 'typeProperty' },
+        { format: ['UPPER_CASE'], modifiers: ['const', 'exported'], selector: 'variable' },
+        { filter: { match: true, regex: '[Tt]oken' }, format: ['PascalCase'], selector: 'variable' },
+        { format: ['camelCase'], selector: 'variable' },
+      ],
+      '@typescript-eslint/no-base-to-string': 'error',
+      '@typescript-eslint/no-deprecated': 'error',
+      '@typescript-eslint/no-dynamic-delete': 'error',
+      '@typescript-eslint/no-extraneous-class': ['error', { allowEmpty: true, allowStaticOnly: true }],
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-generated-empty-object-type': 'error',
+      '@typescript-eslint/no-loop-func': 'off',
+      '@typescript-eslint/no-non-null-assertion': 'off',
+      '@typescript-eslint/no-unnecessary-condition': 'error',
+      '@typescript-eslint/no-unnecessary-type-conversion': 'error',
+      '@typescript-eslint/no-unnecessary-type-parameters': 'error',
+      '@typescript-eslint/no-unsafe-enum-assignment': 'error',
+      '@typescript-eslint/no-useless-default-assignment': 'error',
+      '@typescript-eslint/prefer-readonly': 'error',
+      '@typescript-eslint/promise-function-async': ['error', { checkArrowFunctions: false }],
+      '@typescript-eslint/switch-exhaustiveness-check': ['error', { considerDefaultExhaustiveForUnions: true }], // only `// no default` switches need every case
+      '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }],
+
+      // Perfectionist rules
+      'perfectionist/sort-intersection-types': ['error', { groups: ['unknown', 'nullish'] }],
+      'perfectionist/sort-union-types': ['error', { groups: ['unknown', 'nullish'] }],
+
+      // Unicorn rules
+      'unicorn/prefer-regexp-exec': 'off', // @typescript-eslint/prefer-regexp-exec covers it with types, string patterns included; JavaScript keeps unicorn's
     },
   },
   // The CLI swaps environment files in at build time: no import names them. Not `ignoreExports`, which throws when its pattern matches no file
@@ -359,18 +373,9 @@ export default [
     files: ['**/*.cjs', '**/*.js', '**/*.mjs'],
     languageOptions: { parserOptions: { ecmaVersion: 'latest' } }, // the airbnb base pins the parser to 2018, which predates `?.`, and `parserOptions` wins
     rules: {
-      '@stylistic/lines-between-class-members': 'off', // as on the TypeScript side
-      '@stylistic/max-len': maxLength,
-      '@stylistic/object-curly-newline': ['error', { consistent: true, multiline: true }], // as on the TypeScript side: what fits a line stays on it
       'import-x/extensions': ['error', 'ignorePackages'], // Node only resolves a relative ESM import with its extension
       'import-x/no-useless-path-segments': ['error', { commonjs: true, noUselessIndex: false }], // ESM has no directory import: `./index.js` cannot become `.`
-      'import-x/order': 'off', // perfectionist orders the imports, as on the TypeScript side: no layout satisfies both
-      'no-continue': 'off', // as on the TypeScript side: unicorn/prefer-continue requires the early continue this rule forbids
       'no-restricted-syntax': 'off', // the airbnb base bans `for…of`; no-labels, no-with and guard-for-in still cover the rest of its list
-      'unicorn/consistent-class-member-order': 'off', // same with perfectionist/sort-classes
-      'unicorn/no-null': 'off', // as on the TypeScript side
-      'unicorn/no-two-element-array-literal-loop': 'off', // as on the TypeScript side
-      'unicorn/prefer-temporal': 'off', // as on the TypeScript side
     },
   },
 

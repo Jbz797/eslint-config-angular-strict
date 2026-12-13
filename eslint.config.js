@@ -7,10 +7,7 @@ export default [
   {
     files: ['**/*.js'],
     languageOptions: { globals: { console: 'readonly', process: 'readonly', URL: 'readonly' } }, // what Node gives these files, named one by one
-    rules: {
-      '@stylistic/arrow-parens': ['error', 'as-needed', { requireForBlockBody: true }], // as on the TypeScript side
-      'perfectionist/sort-objects': ['error', { partitionByNewLine: true }], // the rules stay grouped by plugin, sorted inside each group
-    },
+    rules: { 'perfectionist/sort-objects': ['error', { partitionByNewLine: true }] }, // the rules stay grouped by plugin, sorted inside each group
   },
   { files: ['scripts/**/*.js'], rules: { 'no-console': 'off' } }, // command-line scripts report to their terminal
 ];
