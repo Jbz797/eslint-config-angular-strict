@@ -334,6 +334,7 @@ export default [
       'unicorn/no-for-each': 'off',
       'unicorn/no-null': 'off',
       'unicorn/no-this-outside-of-class': 'off',
+      'unicorn/no-two-element-array-literal-loop': 'off', // opt-in upstream: a two-item loop often shares one long operation that would otherwise be written twice
       'unicorn/no-unnecessary-array-flat-map': 'off', // `cond ? [x] : []` is the usual zero-or-one idiom, unwrapping it mixes objects and arrays
       'unicorn/prefer-await': 'off',
       'unicorn/prefer-combined-guards': ['error', { checkCompoundConditions: true }], // the base rule already merges simple consecutive guards, stay consistent
@@ -368,6 +369,7 @@ export default [
       'no-restricted-syntax': 'off', // the airbnb base bans `for…of`; no-labels, no-with and guard-for-in still cover the rest of its list
       'unicorn/consistent-class-member-order': 'off', // same with perfectionist/sort-classes
       'unicorn/no-null': 'off', // as on the TypeScript side
+      'unicorn/no-two-element-array-literal-loop': 'off', // as on the TypeScript side
       'unicorn/prefer-temporal': 'off', // as on the TypeScript side
     },
   },
