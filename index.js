@@ -64,6 +64,7 @@ export default [
       // ESLint rules
       'class-methods-use-this': 'off',
       complexity: ['error', { max: 25 }],
+      'default-case': ['error', { commentPattern: '^[Nn]o default$' }], // prefer-switch writes `// No default`; airbnb's pattern lost ESLint's case-insensitive flag
       'max-depth': 'error',
       'max-lines': ['error', { max: 500, skipBlankLines: true, skipComments: true }],
       'max-lines-per-function': ['error', { IIFEs: true, max: 200, skipBlankLines: true, skipComments: true }], // extreme cases only, other limits bound the rest
@@ -330,6 +331,7 @@ export default [
         { format: ['camelCase'], leadingUnderscore: 'forbid', modifiers: ['protected'], selector: 'memberLike' },
         { format: ['camelCase'], leadingUnderscore: 'forbid', modifiers: ['public'], selector: 'memberLike' },
         { format: ['camelCase'], leadingUnderscore: 'require', modifiers: ['private'], selector: 'memberLike' },
+        { format: null, selector: 'objectLiteralMethod' }, // keys mirror outside names (`KeyG` key codes) whatever their value, as properties do
         { format: null, selector: 'objectLiteralProperty' },
         { format: ['camelCase'], selector: 'parameter', trailingUnderscore: 'allowSingleOrDouble' },
         { format: ['PascalCase'], selector: 'typeLike' },
