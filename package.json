@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-angular-strict",
-  "version": "22.8.21",
+  "version": "22.8.22",
   "description": "Modern ESLint configuration with strict rules for Angular development.",
   "keywords": [
     "angular",
@@ -40,7 +40,7 @@
     "@angular-eslint/eslint-plugin-template": "22.8.0",
     "@angular-eslint/template-parser": "22.8.0",
     "@eslint/json": "2.1.2",
-    "@eslint/markdown": "9.0.0",
+    "@eslint/markdown": "9.1.0",
     "@stylistic/eslint-plugin": "5.10.0",
     "@typescript-eslint/eslint-plugin": "8.76.0",
     "@typescript-eslint/parser": "8.76.0",
