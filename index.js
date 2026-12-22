@@ -290,6 +290,7 @@ export default [
       '@angular-eslint/no-input-prefix': ['error', { prefixes: ['can', 'has', 'is', 'should'] }], // HTML-like inputs: `[disabled]`, not `[isDisabled]`
       '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@angular-eslint/prefer-standalone': ['error', { allowExplicitStandalone: false }], // standalone is the default, an explicit `true` is noise
+      '@angular-eslint/reactive-context-must-read-signal': ['error', { checkResources: true, followLocalCalls: true }],
       '@angular-eslint/use-component-selector': 'off',
 
       // ESLint rules

@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-angular-strict",
-  "version": "22.8.23",
+  "version": "22.9.0",
   "description": "Modern ESLint configuration with strict rules for Angular development.",
   "keywords": [
     "angular",
@@ -35,10 +35,10 @@
     "test": "node scripts/check-rule-names.js && eslint . && cd tests && yarn install && eslint . --format=stylish"
   },
   "dependencies": {
-    "@angular-eslint/builder": "22.8.0",
-    "@angular-eslint/eslint-plugin": "22.8.0",
-    "@angular-eslint/eslint-plugin-template": "22.8.0",
-    "@angular-eslint/template-parser": "22.8.0",
+    "@angular-eslint/builder": "22.9.0",
+    "@angular-eslint/eslint-plugin": "22.9.0",
+    "@angular-eslint/eslint-plugin-template": "22.9.0",
+    "@angular-eslint/template-parser": "22.9.0",
     "@eslint/json": "2.1.2",
     "@eslint/markdown": "9.1.0",
     "@stylistic/eslint-plugin": "5.10.0",
